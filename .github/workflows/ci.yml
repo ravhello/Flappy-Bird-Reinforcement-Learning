@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Check agents and committed results
+        run: python -m pytest -q
+
+      - name: Run and render a reproducible smoke benchmark
+        shell: python
+        run: |
+          from pathlib import Path
+          import subprocess
+          import sys
+          from tempfile import TemporaryDirectory
+
+          with TemporaryDirectory() as directory:
+              first = Path(directory) / "first"
+              second = Path(directory) / "second"
+              for target, workers in ((first, "2"), (second, "1")):
+                  subprocess.run(
+                      [sys.executable, "-m", "flappy_rl", "--smoke",
+                       "--workers", workers, "--out", str(target)],
+                      check=True,
+                  )
+              for name in ("training.csv", "evaluation.csv",
+                           "benchmark.json", "trajectories.json"):
+                  assert (first / name).read_bytes() == (second / name).read_bytes(), name
+
+              figures = Path(directory) / "figures"
+              subprocess.run(
+                  [sys.executable, "tools/render_benchmark.py",
+                   "--results-dir", str(first), "--output-dir", str(figures)],
+                  check=True,
+              )
+              for name in ("benchmark-training.png", "benchmark-heldout.png", "benchmark-replay.gif"):
+                  assert (figures / name).stat().st_size > 0, name

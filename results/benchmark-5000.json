@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "config": {
+    "environment": "TextFlappyBird-screen-v0",
+    "environment_options": {
+      "height": 15,
+      "width": 20,
+      "pipe_gap": 4
+    },
+    "simulator_revision": "ca2797e9270195313423324c9d0f205f6cbb3d28",
+    "versions": {
+      "gymnasium": "0.29.0",
+      "numpy": "1.26.4",
+      "text-flappy-bird-gym": "0.1.1"
+    },
+    "training_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "held_out_episode_seeds": [
+      91001,
+      91002,
+      91003,
+      91004,
+      91005,
+      91006,
+      91007,
+      91008,
+      91009,
+      91010,
+      91011,
+      91012,
+      91013,
+      91014,
+      91015,
+      91016,
+      91017,
+      91018,
+      91019,
+      91020,
+      91021,
+      91022,
+      91023,
+      91024,
+      91025,
+      91026,
+      91027,
+      91028,
+      91029,
+      91030,
+      91031,
+      91032,
+      91033,
+      91034,
+      91035,
+      91036,
+      91037,
+      91038,
+      91039,
+      91040
+    ],
+    "training_transitions_per_run": 100000,
+    "max_episode_steps": 1000,
+    "selection": "Evaluate the final policy of every training seed without exploration or model selection.",
+    "primary_metric": "simulator info.score (pipes passed)",
+    "native_reward": "+1 per transition, including the terminal transition",
+    "state": "Notebook bins: closest pipe ahead on the width-first screen, relative gap center, absolute player height.",
+    "training_episode_seed": "(1 << 48) + (train_seed << 32) + episode (1-indexed); seed Python random and Gymnasium.",
+    "q_initial": 15.0,
+    "gamma": 0.99,
+    "policy": "epsilon-greedy with lowest action on Q ties",
+    "schedule_progress": "consumed training transitions / total budget at each episode start",
+    "epsilon": "0.5 below 0.1 progress; 0.3 below 0.3; else max(0.001, 0.2 * exp(-3 * progress))",
+    "monte_carlo": "first-visit arithmetic mean of discounted returns; drop final episode if the budget interrupts it",
+    "sarsa_lambda": {
+      "alpha": "max(0.01, 0.1 * (1 - progress))",
+      "lambda": "0.9 - 0.4 * progress",
+      "trace": "accumulate; clear at episode reset; drop below cutoff after decay by gamma * lambda",
+      "trace_cutoff": 0.01
+    },
+    "horizon": "Terminal and max-episode-step transitions have zero bootstrap; SARSA bootstraps across a budget-only cutoff.",
+    "representative": {
+      "train_seed": 11,
+      "eval_seed": 91001
+    },
+    "evaluation_max_episode_steps": 5000
+  },
+  "algorithms": {
+    "monte_carlo": {
+      "mean_score": 425.385,
+      "median_score": 499.0,
+      "max_score": 499,
+      "mean_steps": 4262.86,
+      "zero_score_rate": 0.0,
+      "capped_eval_episodes": 160,
+      "completed_training_episodes": 6812,
+      "run_mean_score_std": 158.20330630236523,
+      "run_mean_scores": [
+        {
+          "train_seed": 11,
+          "mean_score": 499
+        },
+        {
+          "train_seed": 23,
+          "mean_score": 499
+        },
+        {
+          "train_seed": 37,
+          "mean_score": 499
+        },
+        {
+          "train_seed": 53,
+          "mean_score": 487.4
+        },
+        {
+          "train_seed": 71,
+          "mean_score": 142.525
+        }
+      ]
+    },
+    "sarsa_lambda": {
+      "mean_score": 499,
+      "median_score": 499.0,
+      "max_score": 499,
+      "mean_steps": 5000,
+      "zero_score_rate": 0.0,
+      "capped_eval_episodes": 200,
+      "completed_training_episodes": 6449,
+      "run_mean_score_std": 0.0,
+      "run_mean_scores": [
+        {
+          "train_seed": 11,
+          "mean_score": 499
+        },
+        {
+          "train_seed": 23,
+          "mean_score": 499
+        },
+        {
+          "train_seed": 37,
+          "mean_score": 499
+        },
+        {
+          "train_seed": 53,
+          "mean_score": 499
+        },
+        {
+          "train_seed": 71,
+          "mean_score": 499
+        }
+      ]
+    }
+  },
+  "paired": {
+    "contrast": "sarsa_lambda minus monte_carlo",
+    "mean_score_difference": 73.61500000000001,
+    "bootstrap_95_percent_interval": [
+      0,
+      216.205
+    ],
+    "bootstrap_unit": "paired training seed, conditional on the fixed shared evaluation seeds",
+    "paired_train_seeds": 5,
+    "seed_differences": [
+      {
+        "train_seed": 11,
+        "score_difference": 0
+      },
+      {
+        "train_seed": 23,
+        "score_difference": 0
+      },
+      {
+        "train_seed": 37,
+        "score_difference": 0
+      },
+      {
+        "train_seed": 53,
+        "score_difference": 11.600000000000023
+      },
+      {
+        "train_seed": 71,
+        "score_difference": 356.475
+      }
+    ]
+  }
+}
