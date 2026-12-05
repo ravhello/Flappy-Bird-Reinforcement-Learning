@@ -1,0 +1,3 @@
+gymnasium==0.29.0
+numpy==1.26.4
+text-flappy-bird-gym @ git+https://gitlab-research.centralesupelec.fr/stergios.christodoulidis/text-flappy-bird-gym.git@ca2797e9270195313423324c9d0f205f6cbb3d28
