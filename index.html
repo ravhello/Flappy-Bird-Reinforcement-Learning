@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ee">
+  <title>Flappy Bird RL · A reproducible tabular benchmark</title>
+  <meta name="description" content="First-visit Monte Carlo and SARSA(λ) compared across five training seeds and 40 shared held-out episodes per policy.">
+  <link rel="canonical" href="https://ravhello.github.io/Flappy-Bird-Reinforcement-Learning/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flappy Bird RL · A reproducible tabular benchmark">
+  <meta property="og:description" content="Recorded policy replay, matched benchmark results and a longer-horizon sensitivity check.">
+  <meta property="og:url" content="https://ravhello.github.io/Flappy-Bird-Reinforcement-Learning/">
+  <meta property="og:image" content="https://ravhello.github.io/Flappy-Bird-Reinforcement-Learning/assets/replay.webp">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./">Flappy Bird RL</a>
+      <nav aria-label="Project navigation">
+        <a href="#benchmark">Benchmark</a>
+        <a href="#run">Reproduce</a>
+        <a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning">Source on GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="hero" aria-labelledby="project-title">
+      <div class="wrap">
+        <div>
+          <span class="tag">Reinforcement learning benchmark</span>
+          <h1 id="project-title">Flappy Bird RL</h1>
+          <p class="lead">First-visit Monte Carlo and SARSA(λ) train from scratch under the same interaction budget in a text-based Gymnasium simulator.</p>
+          <div class="actions">
+            <a class="button" href="#benchmark">See the held-out results</a>
+            <a class="button secondary" href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning/blob/master/flappy.ipynb">Original notebook ↗</a>
+          </div>
+        </div>
+        <figure class="media">
+          <video width="960" height="538" controls muted playsinline preload="none" poster="assets/replay.webp" aria-label="Silent replay of the two measured policies" aria-describedby="replay-caption">
+            <source src="assets/replay.mp4" type="video/mp4">
+          </video>
+          <figcaption id="replay-caption">Recorded trajectories from training seed 11 and held-out seed 91001. The first 80 steps appear side by side. <a href="assets/replay.mp4">Open the video</a></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="block" aria-labelledby="protocol-title">
+      <div class="wrap">
+        <h2 id="protocol-title">Matched experiment design</h2>
+        <dl class="tiles">
+          <div><dt>Independent training seeds</dt><dd>5</dd></div>
+          <div><dt>Training transitions per run</dt><dd>100,000</dd></div>
+          <div><dt>Shared evaluation seeds per policy</dt><dd>40</dd></div>
+        </dl>
+        <p class="fine content">Both agents use the same representation of the 20 × 15 screen. Replay and scores come from their final greedy policies. The metric counts obstacles passed, and the paired analysis uses each training run’s mean score.</p>
+      </div>
+    </section>
+    <section class="block" id="benchmark" aria-labelledby="benchmark-title">
+      <div class="wrap">
+        <h2 id="benchmark-title">Held-out scores</h2>
+        <p class="content">SARSA(λ) reached the evaluation cap more often at both horizons. Three of the five training-seed pairs tied at each horizon. The high share of capped episodes makes these results specific to the evaluation window.</p>
+        <div class="split">
+          <div>
+            <div class="matrix">
+              <table>
+                <caption>Primary comparison · 1,000 steps</caption>
+                <thead><tr><th scope="col">Algorithm</th><th scope="col">Mean score</th><th scope="col">Reached cap</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Monte Carlo</th><td>92.58</td><td>180 / 200</td></tr>
+                  <tr><th scope="row">SARSA(λ)</th><td>99.00</td><td>200 / 200</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="fine">Mean paired difference of +6.42 obstacles with a descriptive 95% bootstrap interval of [0.00, 18.62] across five paired training runs. <a href="assets/benchmark.json">Protocol and summary</a> · <a href="assets/evaluation.csv">Episode CSV</a></p>
+          </div>
+          <div>
+            <div class="matrix">
+              <table>
+                <caption>Sensitivity check · 5,000 steps</caption>
+                <thead><tr><th scope="col">Algorithm</th><th scope="col">Mean score</th><th scope="col">Reached cap</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Monte Carlo</th><td>425.39</td><td>160 / 200</td></tr>
+                  <tr><th scope="row">SARSA(λ)</th><td>499.00</td><td>200 / 200</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="fine">The same policies and seeds gave a +73.62 mean paired difference. Training seed 71 accounted for most of the gap. <a href="assets/benchmark-5000.json">Sensitivity summary</a> · <a href="assets/evaluation-5000.csv">Episode CSV</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="block" aria-labelledby="plots-title">
+      <div class="wrap">
+        <h2 id="plots-title">Learning and variability</h2>
+        <div class="split">
+          <figure class="chart"><a href="assets/training.webp"><img src="assets/training.webp" width="1240" height="592" loading="lazy" decoding="async" alt="Training scores over environment interactions for Monte Carlo and SARSA lambda across five seeds"></a><figcaption>Training progress within the shared interaction budget.</figcaption></figure>
+          <figure class="chart"><a href="assets/heldout.webp"><img src="assets/heldout.webp" width="1240" height="626" loading="lazy" decoding="async" alt="Held-out scores and paired differences by training seed at 1,000 steps"></a><figcaption>Held-out scores by independent training run.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="run" aria-labelledby="run-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="run-title">Reproduce the benchmark</h2>
+          <p>Use Python 3.12 and Git in a clean virtual environment. The benchmark runs headlessly on CPU, and <code>--smoke</code> runs a short check.</p>
+          <p class="fine"><a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning#reproduce">Full instructions</a> · <a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning/blob/master/results/trajectories.json">Recorded replay trace</a> · <a href="https://gitlab-research.centralesupelec.fr/stergios.christodoulidis/text-flappy-bird-gym">Text-based simulator</a></p>
+        </div>
+        <pre tabindex="0" aria-label="Commands to reproduce the benchmark"><code>python -m pip install -r requirements-dev.txt
+python -m flappy_rl --workers 5 --out results
+python tools/render_benchmark.py</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><p class="wrap"><a href="https://ravhello.github.io/">Riccardo Ravello’s project index</a> · <a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning">Repository</a></p></footer>
+</body>
+</html>
