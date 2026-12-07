@@ -12,6 +12,8 @@
   <meta property="og:description" content="Recorded policy replay, matched benchmark results and a longer-horizon sensitivity check.">
   <meta property="og:url" content="https://ravhello.github.io/Flappy-Bird-Reinforcement-Learning/">
   <meta property="og:image" content="https://ravhello.github.io/Flappy-Bird-Reinforcement-Learning/assets/replay.webp">
+  <meta property="og:image:alt" content="Side-by-side position traces from two trained reinforcement learning agents on the same held-out episode">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="site.css">
   <link rel="icon" type="image/png" href="/assets/portfolio/favicon.png">
   <link rel="stylesheet" href="/assets/portfolio/v1.css">
@@ -96,8 +98,14 @@
       <div class="wrap">
         <h2 id="plots-title">Learning and variability</h2>
         <div class="split">
-          <figure class="chart"><a href="assets/training.webp"><img src="assets/training.webp" width="1240" height="592" loading="lazy" decoding="async" alt="Training scores over environment interactions for Monte Carlo and SARSA lambda across five seeds"></a><figcaption>Training progress within the shared interaction budget.</figcaption></figure>
-          <figure class="chart"><a href="assets/heldout.webp"><img src="assets/heldout.webp" width="1240" height="626" loading="lazy" decoding="async" alt="Held-out scores and paired differences by training seed at 1,000 steps"></a><figcaption>Held-out scores by independent training run.</figcaption></figure>
+          <figure class="chart">
+            <a href="assets/training.webp"><img src="assets/training.webp" width="1240" height="592" loading="lazy" decoding="async" alt="Training scores over environment interactions for Monte Carlo and SARSA lambda across five seeds"></a>
+            <figcaption>Training progress within the shared interaction budget. <a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning/blob/master/visualizations/benchmark-training.png">Original training chart</a></figcaption>
+          </figure>
+          <figure class="chart">
+            <a href="assets/heldout.webp"><img src="assets/heldout.webp" width="1240" height="626" loading="lazy" decoding="async" alt="Held-out scores and paired differences by training seed at 1,000 steps"></a>
+            <figcaption>Held-out scores by independent training run. <a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning/blob/master/visualizations/benchmark-heldout.png">Original held-out chart</a></figcaption>
+          </figure>
         </div>
       </div>
     </section>
