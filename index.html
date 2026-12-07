@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f3ee">
+  <meta name="theme-color" content="#112c23">
   <title>Flappy Bird RL · A reproducible tabular benchmark</title>
   <meta name="description" content="First-visit Monte Carlo and SARSA(λ) compared across five training seeds and 40 shared held-out episodes per policy.">
   <link rel="canonical" href="https://ravhello.github.io/Flappy-Bird-Reinforcement-Learning/">
@@ -13,16 +13,17 @@
   <meta property="og:url" content="https://ravhello.github.io/Flappy-Bird-Reinforcement-Learning/">
   <meta property="og:image" content="https://ravhello.github.io/Flappy-Bird-Reinforcement-Learning/assets/replay.webp">
   <link rel="stylesheet" href="site.css">
+  <link rel="icon" type="image/png" href="/assets/portfolio/favicon.png">
+  <link rel="stylesheet" href="/assets/portfolio/v1.css">
 </head>
-<body>
-  <a class="skip" href="#content">Skip to content</a>
-  <header class="top">
-    <div class="wrap">
-      <a class="brand" href="./">Flappy Bird RL</a>
-      <nav aria-label="Project navigation">
-        <a href="#benchmark">Benchmark</a>
-        <a href="#run">Reproduce</a>
-        <a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning">Source on GitHub ↗</a>
+<body class="portfolio-page flappy-page">
+  <a class="skip skip-link" href="#content">Skip to content</a>
+  <header class="portfolio-bar">
+    <div class="portfolio-bar-inner">
+      <a class="portfolio-brand" href="/"><span class="portfolio-wordmark" aria-hidden="true">RR</span><span>Riccardo Ravello</span></a>
+      <nav class="portfolio-nav" aria-label="Portfolio">
+        <a href="/#projects">Projects</a>
+        <a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning">GitHub <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -30,12 +31,12 @@
     <section class="hero" aria-labelledby="project-title">
       <div class="wrap">
         <div>
-          <span class="tag">Reinforcement learning benchmark</span>
+          <p class="eyebrow">Reinforcement learning benchmark</p>
           <h1 id="project-title">Flappy Bird RL</h1>
           <p class="lead">First-visit Monte Carlo and SARSA(λ) train from scratch under the same interaction budget in a text-based Gymnasium simulator.</p>
           <div class="actions">
-            <a class="button" href="#benchmark">See the held-out results</a>
-            <a class="button secondary" href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning/blob/master/flappy.ipynb">Original notebook ↗</a>
+            <a class="button primary" href="#benchmark">See held-out results</a>
+            <a class="button secondary" href="#run">Reproduce the benchmark</a>
           </div>
         </div>
         <figure class="media">
@@ -46,7 +47,7 @@
         </figure>
       </div>
     </section>
-    <section class="block" aria-labelledby="protocol-title">
+    <section class="block protocol" aria-labelledby="protocol-title">
       <div class="wrap">
         <h2 id="protocol-title">Matched experiment design</h2>
         <dl class="tiles">
@@ -105,7 +106,7 @@
         <div>
           <h2 id="run-title">Reproduce the benchmark</h2>
           <p>Use Python 3.12 and Git in a clean virtual environment. The benchmark runs headlessly on CPU, and <code>--smoke</code> runs a short check.</p>
-          <p class="fine"><a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning#reproduce">Full instructions</a> · <a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning/blob/master/results/trajectories.json">Recorded replay trace</a> · <a href="https://gitlab-research.centralesupelec.fr/stergios.christodoulidis/text-flappy-bird-gym">Text-based simulator</a></p>
+          <p class="fine"><a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning#reproduce">Full instructions</a> · <a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning/blob/master/flappy.ipynb">Original notebook</a> · <a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning/blob/master/results/trajectories.json">Recorded replay trace</a> · <a href="https://gitlab-research.centralesupelec.fr/stergios.christodoulidis/text-flappy-bird-gym">Text-based simulator</a></p>
         </div>
         <pre tabindex="0" aria-label="Commands to reproduce the benchmark"><code>python -m pip install -r requirements-dev.txt
 python -m flappy_rl --workers 5 --out results
@@ -113,6 +114,6 @@ python tools/render_benchmark.py</code></pre>
       </div>
     </section>
   </main>
-  <footer class="footer"><p class="wrap"><a href="https://ravhello.github.io/">Riccardo Ravello’s project index</a> · <a href="https://github.com/ravhello/Flappy-Bird-Reinforcement-Learning">Repository</a></p></footer>
+  <footer class="portfolio-footer"><div class="wrap footer-copy"><a href="/#projects">All projects</a></div></footer>
 </body>
 </html>
